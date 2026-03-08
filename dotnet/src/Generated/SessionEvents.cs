@@ -8,6 +8,7 @@
 // Generated code does not have XML doc comments; suppress CS1591 to avoid warnings.
 #pragma warning disable CS1591
 
+using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -16,6 +17,7 @@ namespace GitHub.Copilot.SDK;
 /// <summary>
 /// Base class for all session events with polymorphic JSON serialization.
 /// </summary>
+[DebuggerDisplay("{DebuggerDisplay,nq}")]
 [JsonPolymorphic(
     TypeDiscriminatorPropertyName = "type",
     UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FailSerialization)]
@@ -103,6 +105,9 @@ public abstract partial class SessionEvent
 
     public string ToJson() =>
         JsonSerializer.Serialize(this, SessionEventsJsonContext.Default.SessionEvent);
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    private string DebuggerDisplay => ToJson();
 }
 
 /// <summary>
